@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova AI</title>
+<style>
+:root{--bg:#050611;--panel:rgba(15,17,38,.88);--panel2:#171a35;--line:rgba(116,103,255,.28);--text:#f4f5fb;--muted:#a6adbf;--accent:#b037ff;--accent2:#00e5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 12%,rgba(96,35,180,.24),transparent 38%),radial-gradient(ellipse at 82% 28%,rgba(0,170,255,.13),transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh;position:relative;isolation:isolate}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(90,105,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(90,105,255,.075) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.75),transparent 88%);animation:gridDrift 24s linear infinite}@keyframes gridDrift{from{background-position:0 0}to{background-position:42px 42px}}
+.app{display:flex;min-height:100vh}.sidebar{width:255px;background:rgba(7,8,20,.91);backdrop-filter:blur(14px);border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:18px;box-shadow:8px 0 35px rgba(77,35,180,.12)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px}.logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#101116;font-size:20px;box-shadow:0 0 22px rgba(176,55,255,.48)}
+.newchat{width:100%;border:1px solid rgba(176,55,255,.55);background:linear-gradient(110deg,rgba(176,55,255,.18),rgba(0,229,255,.09));color:white;padding:11px 13px;border-radius:12px;text-align:left;font-weight:650;cursor:pointer;box-shadow:0 0 18px rgba(176,55,255,.12);transition:.2s}.newchat:hover,.suggestion:hover{background:linear-gradient(110deg,rgba(176,55,255,.28),rgba(0,229,255,.15));box-shadow:0 0 24px rgba(0,229,255,.13);transform:translateY(-1px)}
+.side-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:4px 0}.side-note{margin-top:auto;color:var(--muted);font-size:12px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}.topbar{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;color:var(--muted)}
+.status{font-size:12px;border:1px solid #3a4050;border-radius:99px;padding:5px 9px}.content{width:min(850px,100%);margin:0 auto;padding:45px 24px 150px;flex:1}
+.welcome{text-align:center;margin:7vh auto 38px}.orb{width:58px;height:58px;border-radius:20px;margin:0 auto 18px;background:linear-gradient(135deg,#b037ff,#00e5ff);display:grid;place-items:center;color:#080916;font-size:29px;box-shadow:0 0 26px rgba(176,55,255,.55),0 0 55px rgba(0,229,255,.2)}
+h1{font-size:clamp(30px,5vw,43px);line-height:1.12;margin:0 0 12px}.welcome p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px auto;max-width:660px}
+.suggestion{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(24,21,53,.92),rgba(9,16,35,.92));color:var(--text);padding:15px;text-align:left;cursor:pointer;box-shadow:inset 0 0 22px rgba(104,69,255,.055),0 0 16px rgba(0,229,255,.035);transition:.2s}.suggestion b{display:block;margin-bottom:4px}.suggestion span{font-size:13px;color:var(--muted)}
+.messages{display:flex;flex-direction:column;gap:22px}.message{display:flex;gap:12px;align-items:flex-start}.avatar{flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-size:14px}.message.user .avatar{background:#34304d}.bubble{min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}.message.user .bubble{background:linear-gradient(120deg,rgba(91,42,151,.34),rgba(0,120,160,.2));border:1px solid rgba(116,103,255,.25);padding:12px 15px;border-radius:15px}
+.answer-title{font-weight:750;margin-bottom:8px}.step{margin:7px 0}.answer{border:1px solid rgba(176,55,255,.32);background:linear-gradient(145deg,rgba(24,20,48,.94),rgba(10,18,35,.94));border-radius:14px;padding:15px;margin-top:10px;box-shadow:0 0 22px rgba(176,55,255,.08)}.result{font-size:23px;font-weight:800;color:var(--accent2);margin-top:7px}
+.composer-wrap{position:fixed;bottom:0;left:255px;right:0;padding:18px 24px 12px;background:linear-gradient(transparent,var(--bg) 22%)}.composer{max-width:850px;margin:auto;border:1px solid rgba(0,229,255,.32);background:rgba(13,16,32,.94);backdrop-filter:blur(16px);border-radius:18px;padding:10px;display:flex;gap:10px;align-items:flex-end;box-shadow:0 0 24px rgba(0,229,255,.08),0 12px 45px #0008}
+textarea{resize:none;min-height:45px;max-height:160px;flex:1;background:transparent;border:0;outline:0;color:var(--text);font:inherit;padding:10px}.send{border:0;border-radius:12px;width:42px;height:42px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#080916;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 0 18px rgba(0,229,255,.25)}.send:disabled{opacity:.4;cursor:not-allowed}.hint{text-align:center;color:#7f8799;font-size:11px;margin:8px auto 0;max-width:850px}
+@media(max-width:700px){.sidebar{width:62px;padding:14px 9px;align-items:center}.brand span,.newchat .full,.side-label,.side-note{display:none}.newchat{width:42px;height:42px;padding:0;text-align:center;font-size:20px}.composer-wrap{left:62px;padding:12px}.topbar{padding:0 15px}.content{padding:30px 15px 145px}.cards{grid-template-columns:1fr}.welcome{margin-top:5vh}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">✦</div><span>Nova AI</span></div>
+  <button class="newchat" id="newChat">＋ <span class="full">New chat</span></button>
+  <div><div class="side-label">Your workspace</div><div style="color:var(--muted);font-size:13px">A fresh place to think, learn, and create.</div></div>
+  <div class="side-note">Early version · Free project<br>More features can be added later.</div>
+</aside>
+<main class="main">
+  <header class="topbar"><span>New conversation</span><span class="status">✦ Learning mode</span></header>
+  <section class="content">
+    <div class="welcome" id="welcome">
+      <div class="orb">✦</div>
+      <h1>What can I help you with?</h1>
+      <p>Ask a question, explore an idea, or practise a problem.</p>
+      <div class="cards">
+        <button class="suggestion" data-prompt="Solve 245 × 36 and show every step."><b>➗ Solve a math problem</b><span>See the working and final answer</span></button>
+        <button class="suggestion" data-prompt="Explain why the sky looks blue."><b>🔬 Understand science</b><span>Learn how and why things happen</span></button>
+        <button class="suggestion" data-prompt="Give me a short timeline of ancient Egypt."><b>📚 Explore history</b><span>Make tricky topics easier to understand</span></button>
+        <button class="suggestion" data-prompt="Help me write a strong opening for a story about a hidden city."><b>✍️ Create something</b><span>Get help with writing and ideas</span></button>
+      </div>
+    </div>
+    <div class="messages" id="messages" aria-live="polite"></div>
+  </section>
+</main>
+</div>
+<div class="composer-wrap">
+  <form class="composer" id="chatForm">
+    <textarea id="prompt" rows="1" placeholder="Message Nova AI..." aria-label="Message Nova AI"></textarea>
+    <button class="send" id="send" aria-label="Send message">↑</button>
+  </form>
+  <div class="hint">Nova AI is an early version. Its built-in maths helper works offline; general AI chat is not connected yet.</div>
+</div>
+<script>
+const promptBox=document.getElementById('prompt'), messages=document.getElementById('messages'), welcome=document.getElementById('welcome'), send=document.getElementById('send');
+function addMessage(text,who,html=false){const row=document.createElement('div');row.className='message '+who;const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=who==='user'?'You':'✦';const bubble=document.createElement('div');bubble.className='bubble';if(html)bubble.innerHTML=text;else bubble.textContent=text;row.append(avatar,bubble);messages.append(row);return bubble;}
+function tokenize(s){const t=s.match(/\d+(?:\.\d+)?|[()+\-*/%^]/g);if(!t||t.join('')!==s.replace(/\s/g,''))throw Error('Use numbers and +, −, ×, ÷, %, ^, and parentheses.');return t;}
+function calculate(expr){
+ const tokens=tokenize(expr), out=[], ops=[], prec={'+' :1,'-':1,'*':2,'/':2,'%':2,'^':3};
+ let prev='start';
+ for(const tok of tokens){
+  if(/^\d/.test(tok)){if(prev==='num'||prev===')')throw Error('Please check the operators.');out.push(tok);prev='num';}
+  else if(tok==='('){ops.push(tok);prev='(';}
+  else if(tok===')'){while(ops.length&&ops.at(-1)!=='(')out.push(ops.pop());if(!ops.length)throw Error('Check your parentheses.');ops.pop();prev=')';}
+  else {let op=tok;if((op==='-'||op==='+')&&(prev==='start'||prev==='op'||prev==='(')){out.push('0');}
+   if(prev==='op')throw Error('Please check the operators.');
+   while(ops.length&&ops.at(-1)!=='('&&(prec[ops.at(-1)]>prec[op]||(prec[ops.at(-1)]===prec[op]&&op!=='^')))out.push(ops.pop());
+   ops.push(op);prev='op';
+  }
+ }
+ if(prev==='op'||prev==='(')throw Error('The expression looks incomplete.');
+ while(ops.length){let op=ops.pop();if(op==='(')throw Error('Check your parentheses.');out.push(op);}
+ const stack=[];
+ for(const tok of out){if(/^\d/.test(tok))stack.push(Number(tok));else{const b=stack.pop(),a=stack.pop();let v;switch(tok){case '+':v=a+b;break;case '-':v=a-b;break;case '*':v=a*b;break;case '/':if(b===0)throw Error('You cannot divide by zero.');v=a/b;break;case '%':if(b===0)throw Error('You cannot use modulo with zero.');v=a%b;break;case '^':v=a**b;break;}if(!Number.isFinite(v))throw Error('That calculation is too large or cannot be completed.');stack.push(v);}}
+ if(stack.length!==1)throw Error('I could not read that calculation.');return stack[0];
+}
+function mathReply(q){
+ let cleaned=q.toLowerCase().replace(/,/g,'').replace(/what is|calculate|solve|please|show me how to solve|show every step|show the steps|and show every step|and show the steps/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/x/g,'*').replace(/=/g,'').trim();
+ if(!/[0-9]/.test(cleaned)||!/[+*/%^()-]/.test(cleaned))return null;
+ if(!/^[0-9\s.+*/%^()-]+$/.test(cleaned))return null;
+ try{
+  const result=calculate(cleaned), formatted=Number.isInteger(result)?result.toLocaleString('en-US'):Number(result.toFixed(8)).toLocaleString('en-US');
+  const simple=cleaned.match(/^(\d+(?:\.\d+)?)\s*([+\-*/])\s*(\d+(?:\.\d+)?)$/);
+  let steps='';
+  if(simple){const a=Number(simple[1]),b=Number(simple[3]),op=simple[2];let explain='';
+   if(op==='+')explain='Add the two numbers.';if(op==='-')explain='Subtract the second number from the first.';if(op==='*')explain='Multiply the two numbers.';if(op==='/')explain='Divide the first number by the second.';
+   steps=`<div class="step"><b>Step 1:</b> Identify the operation: ${op==='*'?'multiplication':op==='/'?'division':op==='+'?'addition':'subtraction'}.</div><div class="step"><b>Step 2:</b> ${explain}</div><div class="step"><b>Step 3:</b> Work it out: ${a.toLocaleString()} ${op==='*'?'×':op==='/'?'÷':op} ${b.toLocaleString()} = <b>${formatted}</b>.</div>`;
+  }else{steps=`<div class="step"><b>Step 1:</b> Follow the order of operations: parentheses, exponents, multiplication/division, then addition/subtraction.</div><div class="step"><b>Step 2:</b> Work through the expression carefully.</div><div class="step"><b>Step 3:</b> The calculated result is <b>${formatted}</b>.</div><div class="step">Tip: For a longer expression, ask about one part at a time to see more detailed working.</div>`;}
+  return `<div class="answer"><div class="answer-title">Let's solve it together</div>${steps}<div class="result">Answer: ${formatted}</div></div>`;
+ }catch(e){return `<div class="answer">I couldn't solve that yet: ${e.message}<br><br>Try a calculation like <b>245 × 36</b> or <b>(18 + 6) ÷ 3</b>.</div>`;}
+}
+function respond(q){
+ const math=mathReply(q);
+ if(math)return math;
+ return `<div class="answer"><div class="answer-title">I'm ready to help!</div>This first version of Nova AI has an offline math calculator for basic arithmetic. A full ChatGPT-style assistant needs a real AI model connection, which is not set up yet.<br><br>For now, try a calculation such as <b>245 × 36</b>, or we can keep building the chat and learning features.</div>`;
+}
+function submit(q){q=q.trim();if(!q)return;welcome.style.display='none';addMessage(q,'user');const bubble=addMessage(respond(q),'assistant',true);promptBox.value='';promptBox.style.height='45px';setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),30);}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();submit(promptBox.value);});
+promptBox.addEventListener('input',()=>{promptBox.style.height='45px';promptBox.style.height=Math.min(promptBox.scrollHeight,160)+'px';});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>submit(b.dataset.prompt)));
+document.getElementById('newChat').addEventListener('click',()=>{messages.innerHTML='';welcome.style.display='block';promptBox.value='';});
+</script>
+</body>
+</html>
